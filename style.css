@@ -1,0 +1,232 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --accent: #4ecdc4;
+  --accent-soft: rgba(78, 205, 196, 0.15);
+  --text: #e8edf4;
+  --text-muted: #8b9cb3;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--surface) 0%, #152030 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1.25rem;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.subtitle strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+#map {
+  height: calc(100vh - 180px);
+  min-height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.legend {
+  padding: 1rem 0 1rem 1.25rem;
+}
+
+.legend h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+#place-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#place-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+#place-list li:hover {
+  background: var(--accent-soft);
+  border-color: rgba(78, 205, 196, 0.35);
+  transform: translateX(4px);
+}
+
+.place-item-emoji {
+  font-size: 1.25rem;
+  margin-right: 0.35rem;
+}
+
+.place-item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.place-item-category {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.footer {
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* Leaflet popup custom style */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 220px;
+}
+
+.popup-card {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.popup-emoji {
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.popup-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a2332;
+  margin-bottom: 0.3rem;
+}
+
+.popup-category {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #2a9d8f;
+  background: rgba(42, 157, 143, 0.12);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.popup-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #4a5568;
+}
+
+/* Emoji marker */
+.emoji-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.emoji-marker span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.emoji-marker span:hover {
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+  }
+
+  #map {
+    height: 55vh;
+    min-height: 320px;
+  }
+
+  .legend {
+    padding: 1rem 0 0;
+  }
+
+  #place-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #place-list li {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 140px;
+  }
+}
